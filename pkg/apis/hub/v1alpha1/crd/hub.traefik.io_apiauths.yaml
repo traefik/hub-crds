@@ -236,6 +236,15 @@ spec:
                       The secret must contain a key named 'password'.
                     maxLength: 253
                     type: string
+                  cacheTtl:
+                    description: |-
+                      CacheTTL is how long a successful authentication is reused without asking the LDAP server again.
+                      Zero, the default, asks the LDAP server on every request.
+                    format: duration
+                    type: string
+                    x-kubernetes-validations:
+                    - message: must not be negative
+                      rule: self >= duration('0s')
                   certificateAuthority:
                     description: |-
                       CertificateAuthority is a PEM-encoded certificate to use to establish a connection with the LDAP server if the
