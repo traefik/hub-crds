@@ -122,6 +122,11 @@ type JWTAuthSpec struct {
 	// This field is sometimes named `client_id`.
 	AppIDClaim string `json:"appIdClaim"`
 
+	// UserIDClaim is the name of the claim holding the identifier of the user.
+	// This identifier, if provided, will be used in the metrics.
+	// +optional
+	UserIDClaim string `json:"userIdClaim,omitempty"`
+
 	// TokenNameClaim is the name of the claim holding the name of the token.
 	// This name, if provided, will be used in the metrics.
 	// +optional
