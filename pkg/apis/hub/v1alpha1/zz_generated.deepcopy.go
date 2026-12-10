@@ -1096,7 +1096,11 @@ func (in *APIPortalSpec) DeepCopyInto(out *APIPortalSpec) {
 		*out = new(APIPortalAuthReference)
 		**out = **in
 	}
-	in.AllowedAPICatalogItems.DeepCopyInto(&out.AllowedAPICatalogItems)
+	if in.AllowedAPICatalogItems != nil {
+		in, out := &in.AllowedAPICatalogItems, &out.AllowedAPICatalogItems
+		*out = new(AllowedAPICatalogItems)
+		(*in).DeepCopyInto(*out)
+	}
 	return
 }
 
