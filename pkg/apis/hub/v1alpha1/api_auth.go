@@ -60,7 +60,18 @@ type APIAuthSpec struct {
 
 	// LDAP configures LDAP authentication.
 	// +optional
-	LDAP *LDAPConnectionConfig `json:"ldap,omitempty"`
+	LDAP *APIAuthLDAPConfig `json:"ldap,omitempty"`
+}
+
+// APIAuthLDAPConfig configures LDAP authentication for APIs.
+type APIAuthLDAPConfig struct {
+	LDAPConnectionConfig `json:",inline"`
+
+	// CacheTTL is how long a successful authentication is reused without asking the LDAP server again.
+	// Zero, the default, asks the LDAP server on every request.
+	// +optional
+	// +kubebuilder:validation:XValidation:message="must not be negative",rule="self >= duration('0s')"
+	CacheTTL *Period `json:"cacheTtl,omitempty"`
 }
 
 // APIKeyAuthSpec configures API key authentication.

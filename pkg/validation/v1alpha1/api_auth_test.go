@@ -429,6 +429,21 @@ spec:
     searchFilter: "(&(objectClass=inetOrgPerson)(uid=%s))"`),
 		},
 		{
+			desc: "valid: LDAP with cacheTtl",
+			manifest: []byte(`
+apiVersion: hub.traefik.io/v1alpha1
+kind: APIAuth
+metadata:
+  name: my-ldap-auth
+  namespace: default
+spec:
+  isDefault: true
+  ldap:
+    url: "ldap://ldap.example.com:389"
+    baseDn: "dc=example,dc=com"
+    cacheTtl: 30s`),
+		},
+		{
 			desc: "invalid resource name",
 			manifest: []byte(`
 apiVersion: hub.traefik.io/v1alpha1
@@ -750,6 +765,22 @@ spec:
     baseDn: "dc=example,dc=com"
     bindPasswordSecretName: "` + tooLongSecretName + `"`),
 			wantErrs: field.ErrorList{{Type: field.ErrorTypeTooLong, Field: "spec.ldap.bindPasswordSecretName", BadValue: "<value omitted>", Detail: "may not be more than 253 bytes"}},
+		},
+		{
+			desc: "LDAP negative cacheTtl",
+			manifest: []byte(`
+apiVersion: hub.traefik.io/v1alpha1
+kind: APIAuth
+metadata:
+  name: my-ldap-auth
+  namespace: default
+spec:
+  isDefault: true
+  ldap:
+    url: "ldap://ldap.example.com:389"
+    baseDn: "dc=example,dc=com"
+    cacheTtl: -1s`),
+			wantErrs: field.ErrorList{{Type: field.ErrorTypeInvalid, Field: "spec.ldap.cacheTtl", BadValue: "-1s", Detail: "must not be negative"}},
 		},
 	}
 
