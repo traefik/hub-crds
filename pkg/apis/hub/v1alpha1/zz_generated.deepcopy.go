@@ -2317,6 +2317,13 @@ func (in *JWTAuthSpec) DeepCopyInto(out *JWTAuthSpec) {
 			(*out)[key] = val
 		}
 	}
+	if in.ForwardContextKeys != nil {
+		in, out := &in.ForwardContextKeys, &out.ForwardContextKeys
+		*out = make(map[string]string, len(*in))
+		for key, val := range *in {
+			(*out)[key] = val
+		}
+	}
 	if in.TrustedIssuers != nil {
 		in, out := &in.TrustedIssuers, &out.TrustedIssuers
 		*out = make([]TrustedIssuer, len(*in))

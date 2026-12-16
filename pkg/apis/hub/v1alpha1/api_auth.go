@@ -136,6 +136,10 @@ type JWTAuthSpec struct {
 	// +optional
 	ForwardHeaders map[string]string `json:"forwardHeaders,omitempty"`
 
+	// ForwardContextKeys specifies request context keys to fill with claim values, for the middlewares that follow.
+	// +optional
+	ForwardContextKeys map[string]string `json:"forwardContextKeys,omitempty"`
+
 	// SigningSecretName is the name of the Kubernetes Secret containing the signing secret.
 	// The secret must be of type Opaque and contain a key named 'value'.
 	// Mutually exclusive with PublicKey, JWKSFile, JWKSURL, and TrustedIssuers.
